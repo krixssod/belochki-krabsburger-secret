@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#24152f">
+  <meta name="description" content="BELOCHKI: THE DEBATEVERSE — interactive visual novel">
+  <title>BELOCHKI: THE DEBATEVERSE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="homeLink" aria-label="На главную">
+        <span class="brand-mark">B</span>
+        <span><strong>BELOCHKI</strong><small>THE DEBATEVERSE</small></span>
+      </a>
+      <button class="icon-button" id="soundToggle" aria-label="Звук выключен" title="Звук">♫</button>
+    </header>
+
+    <main>
+      <section id="homeScreen" class="screen home-screen">
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-squirrel">🐿️</div>
+          <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+        </div>
+        <p class="eyebrow">AN INTERACTIVE DEBATE VISUAL NOVEL</p>
+        <h1>BELOCHKI:<br><em>THE DEBATEVERSE</em></h1>
+        <p class="home-copy">Команда. Решения. Последствия.<br>Каждый выбор меняет вашу историю.</p>
+        <div class="home-actions">
+          <button class="primary-button" id="continueButton">Продолжить игру <span>→</span></button>
+          <button class="secondary-button" id="newGameButton">Новая игра</button>
+        </div>
+        <div class="home-bottom">
+          <span>KRISTINA · RISHA · MANDALISA</span>
+          <span>NO I, ONLY WE.</span>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen hidden">
+        <div class="game-meta">
+          <button class="text-button" id="backHomeButton">← Меню</button>
+          <span id="chapterLabel">CHAPTER 01</span>
+          <button class="text-button" id="saveButton">Сохранить</button>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div class="scene-heading">
+          <p id="sceneKicker" class="eyebrow">SCENE 01</p>
+          <h2 id="sceneTitle">Название сцены</h2>
+          <p id="sceneSubtitle" class="scene-subtitle"></p>
+        </div>
+        <div class="scene-visual" id="sceneVisual">
+          <div class="visual-placeholder"><span>🐿️</span><small>SCENE ART</small></div>
+        </div>
+        <article class="dialogue-card">
+          <div class="speaker-row">
+            <span class="speaker-avatar" id="speakerAvatar">🐿️</span>
+            <span id="speakerName">Рассказчик</span>
+          </div>
+          <p id="sceneText" class="scene-text"></p>
+          <div id="dialogueExtra" class="dialogue-extra"></div>
+        </article>
+        <section class="choice-section">
+          <p class="eyebrow">YOUR DECISION</p>
+          <div id="choices" class="choices"></div>
+        </section>
+        <div class="game-footer">
+          <button class="secondary-button small" id="journalButton">Журнал решений</button>
+          <button class="secondary-button small" id="statsButton">Состояние команды</button>
+        </div>
+      </section>
+
+      <section id="journalScreen" class="screen panel-screen hidden">
+        <button class="text-button" data-back="game">← Назад к сцене</button>
+        <p class="eyebrow">YOUR PATH</p><h2>Журнал решений</h2>
+        <div id="journalList" class="panel-list"></div>
+      </section>
+
+      <section id="statsScreen" class="screen panel-screen hidden">
+        <button class="text-button" data-back="game">← Назад к сцене</button>
+        <p class="eyebrow">TEAM STATUS</p><h2>Состояние команды</h2>
+        <div id="statsList" class="panel-list"></div>
+      </section>
+
+      <section id="endingScreen" class="screen panel-screen hidden">
+        <p class="eyebrow">CHAPTER COMPLETE</p>
+        <h2 id="endingTitle">Глава завершена</h2>
+        <p id="endingText" class="home-copy"></p>
+        <button class="primary-button" id="endingHomeButton">Вернуться в меню →</button>
+      </section>
+    </main>
+    <footer class="site-footer">BELOCHKI = SILA <span>✦</span> BUILT FOR THE TEAM</footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="story.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
