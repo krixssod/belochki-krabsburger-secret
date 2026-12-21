@@ -1,99 +1,23 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#24152f">
-  <meta name="description" content="BELOCHKI: THE DEBATEVERSE — interactive visual novel">
-  <title>BELOCHKI: THE DEBATEVERSE</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" id="homeLink" aria-label="На главную">
-        <span class="brand-mark">B</span>
-        <span><strong>BELOCHKI</strong><small>THE DEBATEVERSE</small></span>
-      </a>
-      <button class="icon-button" id="soundToggle" aria-label="Звук выключен" title="Звук">♫</button>
-    </header>
-
-    <main>
-      <section id="homeScreen" class="screen home-screen">
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="hero-squirrel">🐿️</div>
-          <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
-        </div>
-        <p class="eyebrow">AN INTERACTIVE DEBATE VISUAL NOVEL</p>
-        <h1>BELOCHKI:<br><em>THE DEBATEVERSE</em></h1>
-        <p class="home-copy">Команда. Решения. Последствия.<br>Каждый выбор меняет вашу историю.</p>
-        <div class="home-actions">
-          <button class="primary-button" id="continueButton">Продолжить игру <span>→</span></button>
-          <button class="secondary-button" id="newGameButton">Новая игра</button>
-        </div>
-        <div class="home-bottom">
-          <span>KRISTINA · RISHA · MANDALISA</span>
-          <span>NO I, ONLY WE.</span>
-        </div>
-      </section>
-
-      <section id="gameScreen" class="screen game-screen hidden">
-        <div class="game-meta">
-          <button class="text-button" id="backHomeButton">← Меню</button>
-          <span id="chapterLabel">CHAPTER 01</span>
-          <button class="text-button" id="saveButton">Сохранить</button>
-        </div>
-        <div class="progress-track"><div id="progressBar"></div></div>
-        <div class="scene-heading">
-          <p id="sceneKicker" class="eyebrow">SCENE 01</p>
-          <h2 id="sceneTitle">Название сцены</h2>
-          <p id="sceneSubtitle" class="scene-subtitle"></p>
-        </div>
-        <div class="scene-visual" id="sceneVisual">
-          <div class="visual-placeholder"><span>🐿️</span><small>SCENE ART</small></div>
-        </div>
-        <article class="dialogue-card">
-          <div class="speaker-row">
-            <span class="speaker-avatar" id="speakerAvatar">🐿️</span>
-            <span id="speakerName">Рассказчик</span>
-          </div>
-          <p id="sceneText" class="scene-text"></p>
-          <div id="dialogueExtra" class="dialogue-extra"></div>
-        </article>
-        <section class="choice-section">
-          <p class="eyebrow">YOUR DECISION</p>
-          <div id="choices" class="choices"></div>
-        </section>
-        <div class="game-footer">
-          <button class="secondary-button small" id="journalButton">Журнал решений</button>
-          <button class="secondary-button small" id="statsButton">Состояние команды</button>
-        </div>
-      </section>
-
-      <section id="journalScreen" class="screen panel-screen hidden">
-        <button class="text-button" data-back="game">← Назад к сцене</button>
-        <p class="eyebrow">YOUR PATH</p><h2>Журнал решений</h2>
-        <div id="journalList" class="panel-list"></div>
-      </section>
-
-      <section id="statsScreen" class="screen panel-screen hidden">
-        <button class="text-button" data-back="game">← Назад к сцене</button>
-        <p class="eyebrow">TEAM STATUS</p><h2>Состояние команды</h2>
-        <div id="statsList" class="panel-list"></div>
-      </section>
-
-      <section id="endingScreen" class="screen panel-screen hidden">
-        <p class="eyebrow">CHAPTER COMPLETE</p>
-        <h2 id="endingTitle">Глава завершена</h2>
-        <p id="endingText" class="home-copy"></p>
-        <button class="primary-button" id="endingHomeButton">Вернуться в меню →</button>
-      </section>
-    </main>
-    <footer class="site-footer">BELOCHKI = SILA <span>✦</span> BUILT FOR THE TEAM</footer>
-  </div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="story.js"></script>
-  <script src="game.js"></script>
-</body>
-</html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ff65b5"><title>BELOCHKI: THE DEBATEVERSE</title>
+<style>
+:root{--pink:#ff63ad;--deep:#a92768;--pale:#fff0f7;--ink:#51243d;--line:#f4b9d7}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif;background:radial-gradient(circle at 15% 5%,#ffe0ef,transparent 30%),radial-gradient(circle at 90% 30%,#f0e2ff,transparent 30%),#fff9fc}.wrap{max-width:1000px;margin:auto;padding:16px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font-size:clamp(23px,5vw,36px);font-weight:1000;color:#e83f97;text-shadow:2px 2px #ffd2e7}.tag{font-size:11px;letter-spacing:2px;font-weight:900;color:#98607d}.hero{margin:18px 0;padding:24px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(130deg,#ffd8eb,#f2e1ff 70%,#fff0f7);box-shadow:0 12px 30px #b43e7914}.hero h1{font-size:clamp(27px,6vw,46px);margin:7px 0}.hero p{margin:0;color:#82516b}.btn{border:0;border-radius:999px;padding:11px 16px;background:#fff;color:var(--deep);font-weight:850;cursor:pointer}.btn.main{background:linear-gradient(120deg,#ff80bd,#e83f97);color:#fff}.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}.tab{white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:#fff;padding:10px 14px;color:var(--deep);font-weight:800}.tab.active{background:#ffe0ef;border-color:#ef80b7}.panel{background:#fffdfd;border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 8px 24px #a927680b}.panel h2{color:var(--deep);margin:0 0 12px}.poster{width:100%;display:block;border-radius:16px;border:1px solid #f4c4dd}.note{font-size:12px;color:#98748a;line-height:1.5}.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.team{background:#fff6fb;border:1px solid #f3c3dc;border-radius:17px;padding:13px}.team h3{margin:0 0 8px;color:#b52d70}.person{padding:7px 0;border-top:1px solid #f8d9e9}.person b{display:block}.person small{color:#89627a}.label{display:inline-block;background:#ffe0ef;color:#a92768;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:900;margin-left:4px}.scene{background:#fff6fb;border:1px dashed #eaa5c9;border-radius:17px;padding:16px}.scene h3{margin:5px 0}.choice{margin:5px 5px 0 0;border:1px solid #eeb1d0;background:white;color:#a92768;border-radius:12px;padding:10px;font-weight:800}.stats{display:flex;gap:9px;flex-wrap:wrap}.stat{flex:1;min-width:90px;background:#fff0f7;border-radius:14px;padding:12px;text-align:center}.stat b{display:block;color:#e83f97;font-size:22px}.hidden{display:none}.foot{text-align:center;color:#a47b91;font-size:12px;padding:18px}@media(max-width:600px){.teams{grid-template-columns:1fr}.wrap{padding:12px}}
+</style></head><body><main class="wrap">
+<header class="top"><div><div class="logo">BELOCHKI ✦ THE DEBATEVERSE</div><div class="tag">NO I, ONLY WE · INTERACTIVE DEBATE VISUAL NOVEL</div></div><button class="btn" onclick="resetSave()">↻ Сбросить сохранение</button></header>
+<section class="hero"><div class="tag">WELCOME TO THE DEBATEVERSE</div><h1>Команда. Решения. Последствия. ♡</h1><p>Каждый выбор меняет вашу историю. Добро пожаловать в дебатную вселенную Белочек.</p></section>
+<nav class="tabs"><button class="tab active" data-tab="home">Главная</button><button class="tab" data-tab="roster">Каталог персонажей</button><button class="tab" data-tab="game">Игровая сцена</button><button class="tab" data-tab="status">Состояние команд</button></nav>
+<section id="home" class="view"><div class="panel"><h2>✧ Официальный roster — concept art</h2><img class="poster" src="character-roster-concept.png" alt="Розовый концепт-постер команд Debateverse"><p class="note">Это общий концепт-постер. Окончательные индивидуальные портреты и спрайты будем добавлять отдельно, чтобы точно сохранить внешность каждого персонажа.</p><button class="btn main" onclick="show('game')">Начать игру ♡</button> <button class="btn" onclick="show('roster')">Посмотреть персонажей</button></div></section>
+<section id="roster" class="view hidden"><div class="panel"><h2>♡ Каталог команд</h2><div class="teams">
+<div class="team"><h3>🐿️ BELOCHKI</h3><div class="person"><b>Kristina</b><small>Главная героиня · blonde glam · Y2K</small></div><div class="person"><b>Mandalisa</b><small>Полосатая причёска · indie</small></div><div class="person"><b>Risha</b><small>Рокерша · платиновый блонд с синими концами</small></div><div class="person"><b>Sofia <i class="label">тренер</i></b><small>Невысокая смуглая девушка · длинные коричневые волосы · чёрный официальный наряд</small></div></div>
+<div class="team"><h3>⚡ BIG YAHU</h3><div class="person"><b>Санёчек</b><small>Волосы до плеч · угрюмый взгляд · black & white · лучший друг Мандалисы</small></div><div class="person"><b>Илья</b><small>Каштановая аккуратная bowl-cut причёска · безразличное лицо · пальто, рубашки и брюки · умный · лучший друг Риши</small></div><div class="person"><b>Сандер</b><small>Смуглый, накачанный · короткие кудри · выразительный нос · спортивный стиль · танцы и iconic quotes · друг Кристины</small></div><div class="person"><b>Аша Бускин <i class="label">тренер</i></b><small>Очень goofy блондин в очках</small></div></div>
+<div class="team"><h3>🖤 LARP</h3><div class="person"><b>Алиса Ландсберг</b><small>Чёрные прямые волосы · растрёпанный indie стиль · злая соперница</small></div><div class="person"><b>Дамиан</b><small>Худощавый рокер</small></div><div class="person"><b>Полина Кондрашова</b><small>Тёмные волосы · classy · шикарные образы · злая соперница</small></div><div class="person"><b>Родион <i class="label">тренер</i></b><small>Надменный худой блондин в очках · ботаник</small></div></div>
+<div class="team"><h3>🪱 ГЛИСТЫ</h3><div class="person"><b>Невский</b><small>Парень-блондин с хвостом · пальто как у Ильи · шалые костюмы</small></div><div class="person"><b>Тео Кулаковс</b><small>Философ</small></div><div class="person"><b>Никита</b><small>Участник команды</small></div><div class="person"><b>Давид <i class="label">тренер</i></b><small>Пухлый · каштановые волосы и борода · очки · ехидная ухмылка · зелёная кофта · друг Софии</small></div></div>
+<div class="team"><h3>🥤 PEPSI</h3><div class="person"><b>Зубков</b><small>Черноволосый · официальный стиль</small></div><div class="person"><b>Боб</b><small>Большой и упитанный · смуглый · добряк</small></div><div class="person"><b>Соня Князева</b><small>Альтушка</small></div></div>
+<div class="team"><h3>🌿 NIH UJARV</h3><div class="person"><b>Марианна</b><small>Египтянка · красная помада</small></div><div class="person"><b>Настя</b><small>Русые волосы с розовым · любит крутить бигуди</small></div><div class="person"><b>Милана</b><small>Короткая розовая пикси · alt · девушка Мандалисы</small></div><div class="person"><b>Саша <i class="label">тренер</i></b><small>Зелёное каре · goblincore</small></div></div>
+</div></div></section>
+<section id="game" class="view hidden"><div class="panel"><div class="tag">CHAPTER 01 · SCENE WORKSPACE</div><div class="scene"><h3 id="sceneTitle">Название сцены</h3><p id="sceneText">Здесь появится текст сцены. Сейчас это игровая заготовка — сюжетные события и развилки добавим по твоим материалам.</p><b>YOUR DECISION</b><div><button class="choice" onclick="pick('A')">Choice A</button><button class="choice" onclick="pick('B')">Choice B</button><button class="choice" onclick="pick('C')">Choice C</button></div></div><p class="note" id="decision">Пока решений нет.</p></div></section>
+<section id="status" class="view hidden"><div class="panel"><h2>✧ Состояние команды</h2><div class="stats"><div class="stat"><b id="sync">50</b><small>Синхронность</small></div><div class="stat"><b id="rep">50</b><small>Репутация</small></div><div class="stat"><b id="bond">50</b><small>Связь команды</small></div></div><p class="note">Это демонстрационные значения. В дальнейшем решения будут менять показатели в зависимости от выбранной сюжетной ветки.</p></div></section>
+<div class="foot">BELOCHKI: THE DEBATEVERSE · made with ♡</div></main>
+<script>
+const defaults={sync:50,rep:50,bond:50,last:''};let s={...defaults};try{s={...s,...JSON.parse(localStorage.getItem('belochki-save')||'{}')}}catch(e){}function save(){localStorage.setItem('belochki-save',JSON.stringify(s));['sync','rep','bond'].forEach(k=>document.getElementById(k).textContent=s[k])}function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id))}document.querySelectorAll('.tab').forEach(x=>x.addEventListener('click',()=>show(x.dataset.tab)));function pick(c){let d={A:[3,1,2],B:[1,3,2],C:[2,2,3]}[c];['sync','rep','bond'].forEach((k,i)=>s[k]=Math.min(100,s[k]+d[i]));s.last=c;document.getElementById('decision').textContent='Выбор: '+c+' · состояние команды обновлено.';save()}function resetSave(){if(confirm('Сбросить игровые показатели на этом устройстве?')){s={...defaults};save();document.getElementById('decision').textContent='Пока решений нет.'}}save();
+</script></body></html>
